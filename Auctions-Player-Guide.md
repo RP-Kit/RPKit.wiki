@@ -1,4 +1,4 @@
-&raquo; [[Auctions]] &raquo; Player Guide
+&raquo; [[Home]] &raquo; [[Auctions]] &raquo; Player Guide
 
 # Creating an auction
 
