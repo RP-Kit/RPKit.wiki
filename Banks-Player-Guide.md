@@ -1,4 +1,4 @@
-&raquo; [[Banks]] &raquo; Player Guide
+&raquo; [[Home]] &raquo; [[Banks]] &raquo; Player Guide
 
 # Creating a bank
 
