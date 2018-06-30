@@ -12,3 +12,7 @@ You can place keys on your keyring by using the **/keyring** command. This comma
 
 # Unlocking blocks
 If you wish to unlock a block, use the **/unlock** command while you have the key in your inventory. The next block you interact with, if locked, will unlock, consume its key, and give you back the lock used.
+
+# Staff
+If a player wishes to get a duplicate of a key, you can use the **/getkey** command, before interacting with the block you wish to get a key for. This also works if you need access to a container or door which is locked.
+Keep in mind if duplicate keys have been created, they will not be consumed when **/unlock** is used.
