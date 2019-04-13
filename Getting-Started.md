@@ -29,4 +29,9 @@ database:
 This will use the file `rpkit.db` in the root of the server.
 
 Your web server port should be set to a port that is free on the server.
-We recommend using a reverse proxy to provide SSL to your server - for example Apache with mod_proxy - and blocking external access to the port with a firewall, such as iptables. The web server will, however, function just fine without this, so for testing purposes you can use plain HTTP and access the web server directly.
+We recommend using a reverse proxy to provide SSL to your server - for example Apache with mod_proxy - and blocking external access to the port with a firewall, such as iptables. The web server will, however, function just fine without this, so for testing purposes you can use plain HTTP and access the web server directly, should you so require.
+
+Once RPKit Core is set up, other plugins will be able to use it to facilitate the creation of tables.
+You may configure the other plugins you are using to your liking, and edit any messages (should you wish to run a server in another language, or change how certain things are referred to, for instance.)
+
+Some plugins may also require some ingame setup, such as rpkit-characters requiring races to be created, or rpkit-economy requiring currencies to be created, so ensure everything that you wish to be working is working before running it on a live server.
