@@ -29,4 +29,4 @@ database:
 This will use the file `rpkit.db` in the root of the server.
 
 Your web server port should be set to a port that is free on the server.
-We recommend using a reverse proxy to provide SSL to your server - for example Apache with mod_proxy - and blocking external access to the port with a firewall, such as iptables.
+We recommend using a reverse proxy to provide SSL to your server - for example Apache with mod_proxy - and blocking external access to the port with a firewall, such as iptables. The web server will, however, function just fine without this, so for testing purposes you can use plain HTTP and access the web server directly.
