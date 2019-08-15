@@ -280,3 +280,5 @@
 
 * rpk-selection-bukkit conflicts with rpk-selection-worldedit-bukkit
   * Use the WorldEdit version if you have WorldEdit on your server, or the non-WorldEdit version if you do not
+* rpk-crafting-skill-bukkit conflicts with rpk-professions-bukkit (and their respective libs)
+  * Use rpk-crafting-skill-bukkit if you do not want set professions, and instead want players to level up individual skills. Use rpk-professions-bukkit if you want players to set professions which they level up.
