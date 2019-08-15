@@ -81,6 +81,20 @@
   * rpk-class-lib-bukkit
 * rpk-core-bukkit
   * Vault (optional)
+* rpk-crafting-skill-bukkit
+  * rpk-core-bukkit
+  * rpk-player-lib-bukkit
+    * Implementation (e.g. rpk-players-bukkit)
+  * rpk-character-lib-bukkit
+    * Implementation (e.g. rpk-characters-bukkit)
+  * rpk-item-quality-lib-bukkit
+    * Implementation (e.g. rpk-item-quality-bukkit)
+  * rpk-crafting-skill-lib-bukkit
+* rpk-crafting-skill-lib-bukkit
+  * rpk-core-bukkit
+  * rpk-player-lib-bukkit
+  * rpk-character-lib-bukkit
+  * rpk-item-quality-lib-bukkit
 * rpk-daily-quote-lib-bukkit
   * rpk-core-bukkit
   * rpk-player-lib-bukkit
@@ -132,6 +146,11 @@
   * rpk-core-bukkit
   * rpk-food-lib-bukkit
 * rpk-food-lib-bukkit
+  * rpk-core-bukkit
+* rpk-item-quality-bukkit
+  * rpk-core-bukkit
+  * rpk-item-quality-lib-bukkit
+* rpk-item-quality-lib-bukkit
   * rpk-core-bukkit
 * rpk-kit-lib-bukkit
   * rpk-core-bukkit
@@ -187,6 +206,20 @@
   * rpk-player-lib-bukkit
   * rpk-chat-lib-bukkit
     * Optional implementation (e.g. rpk-chat-bukkit) (for IRC features)
+* rpk-professions-bukkit
+  * rpk-core-bukkit
+  * rpk-player-lib-bukkit
+    * Implementation (e.g. rpk-players-bukkit)
+  * rpk-character-lib-bukkit
+    * Implementation (e.g. rpk-characters-bukkit)
+  * rpk-item-quality-lib-bukkit
+    * Implementation (e.g. rpk-item-quality-bukkit)
+  * rpk-professions-lib-bukkit
+* rpk-professions-lib-bukkit
+  * rpk-core-bukkit
+  * rpk-player-lib-bukkit
+  * rpk-character-lib-bukkit
+  * rpk-item-quality-lib-bukkit
 * rpk-rolling-bukkit
   * rpk-core-bukkit
   * rpk-player-lib-bukkit
