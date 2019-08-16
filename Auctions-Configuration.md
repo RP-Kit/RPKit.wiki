@@ -1,4 +1,4 @@
-&raquo; [[Home]] &raquo; [[Auctions]] &raquo; [[Configuration]]
+&raquo; [[Home]] &raquo; [[Auctions]] &raquo; Configuration
 
 auctions:
   radius: The radius from the position where the auction was created within which players may place bids. If you want bidding to be a global, this may be set to -1.
