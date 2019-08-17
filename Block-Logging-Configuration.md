@@ -8,7 +8,7 @@
 
 # Permissions
 
-```
+```yml
 rpkit.blocklogging.command.history:
     description: Allows viewing block history
     default: op
