@@ -48,7 +48,7 @@
 
 # Permissions
 
-```
+```yml
 rpkit.characters.command.character.card.self:
     description: Allows viewing your own character card
     default: true
