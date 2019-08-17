@@ -6,7 +6,7 @@ When crafting/smelting/mining an item, players gain 1 experience point in that s
 
 The config looks like:
 
-```
+```yml
 ${action}:
   ${MATERIAL}:
     '${experience amount}':
