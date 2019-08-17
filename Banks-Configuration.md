@@ -11,7 +11,7 @@ For the sign setup, see [[Banks/Player Guide]]
 
 # Permissions
 
-```
+```yml
 rpkit.banks.sign.bank:
     description: Allows the creation of bank signs
     default: op
