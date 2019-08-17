@@ -1,5 +1,7 @@
 &raquo; [[Home]] &raquo; [[Characters]] &raquo; Configuration
 
+# Configuration
+
 * characters:
   * min-age: The minimum age characters may be set to. This may be used to, for example, restrict child characters.
   * max-age: The maximum age characters may be set to. Keep in mind if you have any races that may live to extremely old ages in lore, that they should be included in this cap.
@@ -34,7 +36,8 @@
   * set-player-display-name: If set to true, changing character name also changes the display name of the player. Useful if you are using a chat plugin without built-in support for RPKit characters.
   * new-character-cooldown: How many milliseconds to wait between the creation of new characters. Can be bypassed with the permission `rpkit.characters.command.character.new.nocooldown`.
 
-Recommended cache sizes:
+# Recommended cache sizes
+
 * `rpkit_character id`: Should be roughly the maximum amount of players multiplied by the expected average number of characters per player.
 * `rpkit_gender id`: Should be roughly the size of the maximum amount of players, though may be lower.
 * `rpkit_gender name`: Should be roughly the size of the maximum amount of players, though may be lower.
@@ -42,3 +45,110 @@ Recommended cache sizes:
 * `rpkit_new_character_cooldown profile_id`: Should be roughly the size of the maximum amount of players.
 * `rpkit_race id`: Should be roughly the size of the amount of races.
 * `rpkit_race name`: Should be roughly the size of the amount of races.
+
+# Permissions
+
+```
+rpkit.characters.command.character.card.self:
+    description: Allows viewing your own character card
+    default: true
+rpkit.characters.command.character.card.other:
+    description: Allows viewing other character cards
+    default: true
+rpkit.characters.command.character.list:
+    description: Allows viewing your own character list
+    default: true
+rpkit.characters.command.character.new:
+    description: Allows creating a new character
+    default: true
+rpkit.characters.command.character.new.nocooldown:
+    description: Removes the cooldown from creating characters
+    default: op
+rpkit.characters.command.character.set.age:
+    description: Allows setting your character''s age
+    default: true
+rpkit.characters.command.character.set.dead:
+    description: Allows setting your character''s dead state
+    default: true
+rpkit.characters.command.character.set.dead.yes:
+    description: Allows setting your character to be dead
+    default: true
+rpkit.characters.command.character.set.dead.no:
+    description: Allows setting your character to be not dead
+    default: op
+rpkit.characters.command.character.set.description:
+    description: Allows setting your character''s description
+    default: true
+rpkit.characters.command.character.set.gender:
+    description: Allows setting your character''s gender
+    default: true
+rpkit.characters.command.character.set.name:
+    description: Allows setting your character''s name
+    default: true
+rpkit.characters.command.character.set.player:
+    description: Allows assigning your characters to a different player
+    default: op
+rpkit.characters.command.character.set.profile:
+    description: Allows assigning your characters to a different profile
+    default: op
+rpkit.characters.command.character.set.race:
+    description: Allows setting your character''s race
+    default: true
+rpkit.characters.command.character.hide.age:
+    description: Allows hiding your character''s age
+    default: true
+rpkit.characters.command.character.hide.description:
+    description: Allows hiding your character''s description
+    default: true
+rpkit.characters.command.character.hide.gender:
+    description: Allows hiding your character''s gender
+    default: true
+rpkit.characters.command.character.hide.name:
+    description: Allows hiding your character''s name
+    default: true
+rpkit.characters.command.character.hide.player:
+    description: Allows hiding your character''s player
+    default: true
+rpkit.characters.command.character.hide.profile:
+    description: Allows hiding your character''s profile
+    default: true
+rpkit.characters.command.character.hide.race:
+    description: Allows hiding your character''s race
+    default: true
+rpkit.characters.command.character.unhide.age:
+    description: Allows unhiding your character''s age
+    default: true
+rpkit.characters.command.character.unhide.description:
+    description: Allows unhiding your character''s description
+    default: true
+rpkit.characters.command.character.unhide.gender:
+    description: Allows unhiding your character''s gender
+    default: true
+rpkit.characters.command.character.unhide.name:
+    description: Allows unhiding your character''s name
+    default: true
+rpkit.characters.command.character.unhide.player:
+    description: Allows unhiding your character''s player
+    default: true
+rpkit.characters.command.character.unhide.profile:
+    description: Allows unhiding your character''s profile
+    default: true
+rpkit.characters.command.character.unhide.race:
+    description: Allows unhiding your character''s race
+    default: true
+rpkit.characters.command.character.switch:
+    description: Allows switching to other characters
+    default: true
+rpkit.characters.command.character.delete:
+    description: Allows deleting characters
+    default: op
+rpkit.characters.command.race.add:
+    description: Allows creation of races
+    default: op
+rpkit.characters.command.race.remove:
+    description: Allows removal of races
+    default: op
+rpkit.characters.command.race.list:
+    description: Allows listing of races
+    default: true
+```
