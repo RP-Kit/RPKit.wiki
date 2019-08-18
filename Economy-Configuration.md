@@ -16,3 +16,44 @@
 * `rpkit_currency id`: Should be the size of the amount of currencies in use
 * `rpkit_currency name`: Should be the size of the amount of currencies in use
 * `rpkit_wallet id`: Should be the size of the maximum amount of players
+
+# Permissions
+
+```yml
+rpkit.economy.command.currency.add:
+    description: Allows adding currencies
+    default: op
+rpkit.economy.command.currency.remove:
+    description: Allows removing currencies
+    default: op
+rpkit.economy.command.currency.list:
+    description: Allows listing currencies
+    default: true
+rpkit.economy.command.money.add:
+    description: Allows adding money to a player''s balance
+    default: op
+rpkit.economy.command.money.subtract:
+    description: Allows subtracting money from a player''s balance
+    default: op
+rpkit.economy.command.money.set:
+    description: Allows setting a player''s balance
+    default: op
+rpkit.economy.command.money.pay:
+    description: Allows paying other players money
+    default: true
+rpkit.economy.command.money.view.self:
+    description: Allows viewing your own balance
+    default: true
+rpkit.economy.command.money.view.other:
+    description: Allows viewing other player''s balances
+    default: op
+rpkit.economy.command.money.wallet:
+    description: Allows opening your wallet
+    default: true
+rpkit.economy.sign.dynexchange:
+    description: Allows creating dynamic exchange signs
+    default: op
+rpkit.economy.sign.exchange:
+    description: Allows creating exchange signs
+    default: op
+```
