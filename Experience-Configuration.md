@@ -11,3 +11,17 @@
 
 * `rpkit_experience id`: This should be the size of the maximum number of players.
 * `rpkit_experience character_id`: This should be the size of the maximum number of players.
+
+# Permissions
+
+```yml
+rpkit.experience.command.experience.add:
+    description: Allows adding experience
+    default: op
+rpkit.experience.command.experience.set:
+    description: Allows setting experience
+    default: op
+rpkit.experience.command.experience.setlevel:
+    description: Allows setting level
+    default: op
+```
