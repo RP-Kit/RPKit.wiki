@@ -2,7 +2,7 @@
 
 RPKit is a suite of plugins for Minecraft roleplay servers. It includes standard libraries, which allow easy interfacing with a specific subset of functionality, and reference implementations of these.
 
-# Discord
+## Discord
 
 If you have any questions that are not answered by the wiki, or just fancy hanging out with other folks who are also using RPKit, drop in to our Discord server: https://discord.gg/HdZhTUu
 
