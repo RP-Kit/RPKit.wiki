@@ -24,3 +24,10 @@
      * characterFoodLevel: The character's food level from the character implementation (Integer)
      * characterThirstLevel: The character's thirst level from the character implementation (Integer)
 
+# Permissions
+
+```yml
+rpkit.stats.command.stats:
+    description: Allows viewing stats
+    default: true
+```
