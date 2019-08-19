@@ -26,10 +26,4 @@ rpkit.players.command.account.link.irc:
 rpkit.players.command.account.link.minecraft:
     description: Allows linking Minecraft accounts
     default: true
-rpkit.players.command.profile.create:
-    description: Allows creating profiles
-    default: true
-rpkit.players.command.profile.login:
-    description: Allows logging into profiles
-    default: true
 ```
