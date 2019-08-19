@@ -1,4 +1,4 @@
-&raquo; [[Home]] &raquo Payments
+&raquo; [[Home]] &raquo; Payments
 
 * [[Payments/Player Guide]]
 * [[Payments/Configuration]]
