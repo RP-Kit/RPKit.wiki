@@ -15,6 +15,7 @@ Running ```./gradlew clean build``` produces builds in the build/libs directory 
 copy-plugins.sh (Used for copying plugins to a server)
 
 Args:
+
 * -v [version]: Copies a particular version of RPKit
 * -w true: Uses worldedit selection instead of normal selection if set
 * -p [professions/crafting-skill/none]: Sets which professions implementation to use
@@ -192,7 +193,9 @@ fi
 ```
 
 collect-plugins.sh (Used for collecting all jars for a release)
+
 Args:
+
 * -v [version]: Copies a particular version of RPKit
 * -c [code dir]: Sets base directory for RPKit code
 * -o [output dir]: Sets directory to output plugins to
