@@ -1,4 +1,4 @@
-&raquo [[Home]] &raquo; [[Development]] &raquo; Using RPKit APIs
+&raquo; [[Home]] &raquo; [[Development]] &raquo; Using RPKit APIs
 
 In order to use RPKit APIs in your own plugins, first determine what area of functionality you need - since the libraries are modular, you will have to determine which ones you need to use. For example, if you wanted to get character information, you would need to use rpk-character-lib. If you needed to use economy information, you would need to use rpk-economy-lib, and so forth.
 
