@@ -29,6 +29,6 @@ You can leave a payment group with **/payment leave [group]**. This will make yo
 When a payment group has outlived its purpose, you may remove it with **/payment remove [group]**. This will remove the group and stop processing payments immediately.
 
 # Modifying a payment group
-As a payment group owner, you may modify the amount, currency, interval or name of a payment group with **/payment set [amount|currency|interval|name] [group]. This will begin a conversation, where you may enter the value to set it to.
+As a payment group owner, you may modify the amount, currency, interval or name of a payment group with **/payment set [amount|currency|interval|name] [group]**. This will begin a conversation, where you may enter the value to set it to.
 This may also be achieved with **/payment info [group]**.
 When setting the amount, a positive amount will transfer from the payment group to the members, whereas a negative amount will transfer from the members to the group.
