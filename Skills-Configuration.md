@@ -6,7 +6,7 @@
 
 # Skills
 
-Skills are written in JavaScript and placed in the Skills directory. The variable `skill` is read at the end of the execution of the script and loaded by the plugin. The skill must extend `RPKSkill`, and implement the `getName`, `getManaCost`, `getCooldown`, `use` and `canUse` functions. The RPKit core instance is available at the engine scope using the `core` variable.
+Skills should be added to the skill provider by other plugins, which must depend on rpk-skill-lib-bukkit. Skills must implement RPKSkill.
 
 # Recommended cache sizes
 
