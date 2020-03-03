@@ -174,6 +174,25 @@
 * rpk-moderation-lib-bukkit
   * rpk-core-bukkit
   * rpk-player-lib-bukkit
+* rpk-monster-lib-bukkit
+  * rpk-core-bukkit
+  * rpk-character-lib-bukkit
+  * rpk-experience-lib-bukkit
+* rpk-monsters-bukkit
+  * rpk-core-bukkit
+  * rpk-player-lib-bukkit
+    * Implementation (e.g. rpk-players-bukkit)
+  * rpk-character-lib-bukkit
+    * Implementation (e.g. rpk-characters-bukkit)
+  * rpk-economy-lib-bukkit
+    * Implementation (e.g. rpk-economy-bukkit)
+  * rpk-experience-lib-bukkit
+    * Implementation (e.g. rpk-experience-bukkit)
+  * rpk-selection-lib-bukkit
+    * Implementation (e.g. rpk-selection-bukkit)
+  * rpk-stat-lib-bukkit
+    * Implementation (e.g. rpk-stats-bukkit)
+  * rpk-monster-lib-bukkit
 * rpk-payment-lib-bukkit
   * rpk-core-bukkit
   * rpk-character-lib-bukkit
@@ -272,6 +291,25 @@
   * rpk-character-lib-bukkit
     * Implementation (e.g. rpk-characters-bukkit)
   * rpk-stat-lib-bukkit
+* rpk-stat-build-lib-bukkit
+  * rpk-core-bukkit
+  * rpk-character-lib-bukkit
+  * rpk-stat-lib-bukkit
+  * rpk-experience-lib-bukkit
+  * rpk-skill-lib-bukkit
+* rpk-stat-builds-bukkit
+  * rpk-core-bukkit
+  * rpk-player-lib-bukkit
+    * Implementation (e.g. rpk-players-bukkit)
+  * rpk-character-lib-bukkit
+    * Implementation (e.g. rpk-characters-bukkit)
+  * rpk-stat-lib-bukkit
+    * Implementation (e.g. rpk-stats-bukkit)
+  * rpk-experience-lib-bukkit
+    * Implementation (e.g. rpk-experience-bukkit)
+  * rpk-skill-lib-bukkit
+    * Implementation (e.g. rpk-skills-bukkit)
+  * rpk-stat-build-lib-bukkit
 * rpk-store-lib-bukkit
   * rpk-core-bukkit
   * rpk-player-lib-bukkit
@@ -315,3 +353,5 @@
   * Use the WorldEdit version if you have WorldEdit on your server, or the non-WorldEdit version if you do not
 * rpk-crafting-skill-bukkit conflicts with rpk-professions-bukkit (and their respective libs)
   * Use rpk-crafting-skill-bukkit if you do not want set professions, and instead want players to level up individual skills. Use rpk-professions-bukkit if you want players to set professions which they level up.
+* rpk-stat-builds-bukkit conflicts with rpk-classes-bukkit
+  * Use classes if you wish to have defined classes (e.g. swordfighter, healer, ranger, etc). Use stat builds if you wish for players to have custom stat builds where they assign points into different attributes.
