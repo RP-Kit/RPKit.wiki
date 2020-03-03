@@ -11,8 +11,8 @@ repositories {
 }
 
 dependencies {
-  implementation group: "com.rpkit", name: "rpk-core-bukkit", version: "1.7.0"
-  implementation group: "com.rpkit", name: "rpk-character-lib-bukkit", version: "1.7.0"
+  implementation group: "com.rpkit", name: "rpk-core-bukkit", version: "1.8.0"
+  implementation group: "com.rpkit", name: "rpk-character-lib-bukkit", version: "1.8.0"
 }
 ```
 
@@ -23,8 +23,8 @@ repositories {
 }
 
 dependencies {
-  "implementation"(group = "com.rpkit", name = "rpk-core-bukkit", version = "1.7.0")
-  "implementation"(group = "com.rpkit", name = "rpk-character-lib-bukkit", version = "1.7.0")
+  "implementation"(group = "com.rpkit", name = "rpk-core-bukkit", version = "1.8.0")
+  "implementation"(group = "com.rpkit", name = "rpk-character-lib-bukkit", version = "1.8.0")
 }
 ```
 
@@ -41,12 +41,12 @@ Maven:
   <dependency>
     <groupId>com.rpkit</groupId>
     <artifactId>rpk-core-bukkit</artifactId>
-    <version>1.7.0</version>
+    <version>1.8.0</version>
   </dependency>
   <dependency>
     <groupId>com.rpkit</groupId>
     <artifactId>rpk-character-lib-bukkit</artifactId>
-    <version>1.7.0</version>
+    <version>1.8.0</version>
   </dependency>
 </dependencies>
 ```
