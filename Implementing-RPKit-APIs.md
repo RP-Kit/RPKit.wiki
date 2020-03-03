@@ -13,8 +13,8 @@ repositories {
 }
 
 dependencies {
-  implementation group: "com.rpkit", name: "rpk-core-bukkit", version: "1.7.0"
-  implementation group: "com.rpkit", name: "rpk-character-lib-bukkit", version: "1.7.0"
+  implementation group: "com.rpkit", name: "rpk-core-bukkit", version: "1.8.0"
+  implementation group: "com.rpkit", name: "rpk-character-lib-bukkit", version: "1.8.0"
 }
 ```
 
@@ -25,8 +25,8 @@ repositories {
 }
 
 dependencies {
-  "implementation"(group = "com.rpkit", name = "rpk-core-bukkit", version = "1.7.0")
-  "implementation"(group = "com.rpkit", name = "rpk-character-lib-bukkit", version = "1.7.0")
+  "implementation"(group = "com.rpkit", name = "rpk-core-bukkit", version = "1.8.0")
+  "implementation"(group = "com.rpkit", name = "rpk-character-lib-bukkit", version = "1.8.0")
 }
 ```
 
@@ -43,12 +43,12 @@ Maven:
   <dependency>
     <groupId>com.rpkit</groupId>
     <artifactId>rpk-core-bukkit</artifactId>
-    <version>1.7.0</version>
+    <version>1.8.0</version>
   </dependency>
   <dependency>
     <groupId>com.rpkit</groupId>
     <artifactId>rpk-character-lib-bukkit</artifactId>
-    <version>1.7.0</version>
+    <version>1.8.0</version>
   </dependency>
 </dependencies>
 ```
@@ -325,3 +325,7 @@ public void onEnable() {
 ## Custom stat variables
 
 Following a similar pattern to the above, but with rpk-stat-lib, you can make implementations of `RPKStatVariable`, and register them with `RPKStatVariableProvider`. These may then be used to calculate stats in the stat plugin.
+
+## Skills
+
+Again, following the same pattern, you can use rpk-skill-lib, implement `RPKSkill`, and register them with with `RPKSkillProvider`.
