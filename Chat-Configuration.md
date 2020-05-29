@@ -25,6 +25,7 @@
         * drunkenness: How drunk a character should be to start slurring messages.
       * ==: GarbleComponent: Garbles a message when characters are far away
         * clear-radius: How far away should a message be completely clear in this channel before garble starts happening.
+      * ==: LanguageComponent: Allows messages to be sent in languages the player character understands by starting them with the language in square brackets. Languages are passed through a cypher if the receiver does not understand the language. The receiver's understanding is then increased by a random amount based on their race.
       * ==: RadiusFilterComponent: Cancels messages where the recipient is too far away from the sender. The radius used is the radius of the chat channel.
       * ==: SendMessageComponent: Sends messages (as long as they haven't been cancelled by an earlier component) to the recipient of the message
       * ==: SnoopComponent: For messages where they _have_ been cancelled, send them anyway if the recipient is currently snooping.
@@ -32,6 +33,8 @@
       * ==: IRCComponent: Send messages to an IRC channel
         * irc-channel: The IRC channel to send messages to
         * irc-whitelisted: Whether the IRC channel should be whitelisted. This is currently restricted to people who have Voice/HOP/OP.
+      * ==: DiscordComponent: Send messages to a Discord channel
+        * discord-channel: The name of the Discord channel to send messages to
       * ==: LogComponent: Writes messages to a log. Logs are stored in plugins/rpk-chat-bukkit/logs/, are separated into dated folders, in which there is a log for each channel with a log component.
       * ==: UndirectedFormatComponent: Formats messages for undirected recipients (e.g. logging)
         * format: How to format the message. This may use the following variables:
@@ -53,6 +56,10 @@
   * auto-split-message-enabled: Split messages at the maximum line length automatically to prevent rejection from the server.
   * server: The server to connect to. Defaults to freenode but you can use another IRC server if you want. Be aware of any bot policies the server may have.
   * password: The NickServ password to use. The bot user can be registered on the instance by ops by using the !register [email] command, and verified with !verify [verification code].
+* discord: Settings related to Discord functionality
+  * enabled: Whether to connect to Discord or not. Setting this to false disables all Discord functionality, you should not attempt to use Discord components for chat channels with this disabled.
+  * token: The bot token. Create a bot at https://discord.com/developers/applications/ then copy the token from the bot tab into this field. Make sure to invite the bot to your server.
+  * server-name: The name of the Discord server. This should exactly match how it is in Discord, and the bot should be in the server.
 * prefixes: Any configuration option in this section will be used as a prefix. The permission node will be "rpkit.chat.prefix.${prefix}", where ${prefix} is the name of the config item in this section. Any chat colour/formatting codes can be used in the options in this section.
 * chat-group: Chat group/PM related options
   * format: The format of chat group messages. The variables you may use are:
