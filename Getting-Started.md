@@ -8,6 +8,18 @@ Next, go to rpk-core-bukkit's config. There should be settings related to the we
 
 ```yml
 database:
+    url: jdbc:sqlite:rpkit.db
+    dialect: SQLITE
+web-server:
+    port: 8089
+```
+
+By default, the database will be stored with SQLite in the file "rpkit.db" in the server root. This is fine for testing, but if you wish to run a production server, it's recommended you use a MySQL database.
+
+To use a MySQL database, set the database URL, username and password to that of your database, and set the dialect to MYSQL. The schema and user should be created manually (many hosting providers do this for you) but the tables will be created automatically (and on upgrades, they will be migrated to the most recent versions if there are any changes).
+
+```yml
+database:
     url: jdbc:mysql://localhost/rpkit
     username: rpkit
     password: secret
@@ -15,18 +27,6 @@ database:
 web-server:
     port: 8089
 ```
-
-If you have a MySQL database, set the database URL, username and password to that of your database.
-If you do not, you can use SQLite as an alternative (which stores the database in a file).
-In order to do so, use something like the following:
-
-```yml
-database:
-    url: jdbc:sqlite:rpkit.db
-    dialect: SQLITE
-```
-
-This will use the file `rpkit.db` in the root of the server.
 
 Your web server port should be set to a port that is free on the server.
 We recommend using a reverse proxy to provide SSL to your server - for example nginx or Apache with mod_proxy - and blocking external access to the port with a firewall, such as ufw. The web server will, however, function just fine without this, so for testing purposes you can use plain HTTP and access the web server directly, should you so require.
