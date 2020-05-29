@@ -59,7 +59,7 @@
     * Optional implementation (e.g. rpk-drinks-bukkit) (for drunken slur chat component)
   * rpk-chat-lib-bukkit
   * rpk-language-lib-bukkit
-    * Optional implementation (e.g. rpk-languages-bukkit) (for language component)
+    * Optional implementation (e.g. rpk-languages-bukkit) (for language chat component)
 * rpk-chat-lib-bukkit
   * rpk-core-bukkit
   * rpk-player-lib-bukkit
