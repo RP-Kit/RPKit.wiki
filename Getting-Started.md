@@ -2,7 +2,7 @@
 
 In order to get started running RPKit on your server, there's a few things you need to sort out first. This will take a few server restarts, so it's best to get this all sorted out on a development server before loading everything on live.
 
-First things first, install all the modules you wish to run and run the server once. This will generate configuration files, but the plugins will not run yet.
+First things first, install all the modules you wish to run and run the server once. This will generate configuration files.
 
 Next, go to rpk-core-bukkit's config. There should be settings related to the web server and database:
 
