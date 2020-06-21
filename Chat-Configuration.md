@@ -84,7 +84,7 @@
 * `rpkit_chat_channel_speaker id`: This should be the size of the maximum number of players
 * `rpkit_chat_group id`: This should be the size of the maximum expected number of concurrently used chat groups (including PMs)
 * `rpkit_chat_group name`: This should be the size of the maximum expected number of concurrently used chat groups (including PMs)
-* rpkit_snooper id`: This should be the size of the maximum number of concurrently snooping people you expect
+* `rpkit_snooper id`: This should be the size of the maximum number of concurrently snooping people you expect
 
 # Permissions
 
