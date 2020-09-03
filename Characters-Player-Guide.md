@@ -25,8 +25,4 @@ To view other players' character cards, you can use **/character card [player]**
 
 # Creating races
 
-You can add/remove races with **/race add** and **/race remove**. In order to view existing genders or races, you can use **/race list**.
-
-# Gender
-
-Since [v1.7](https://github.com/RP-Kit/RPKit/releases/tag/v1.7.0) gender has been treated as a free text field.
+You can add/remove races with **/race add** and **/race remove**. In order to view existing races, you can use **/race list**.
