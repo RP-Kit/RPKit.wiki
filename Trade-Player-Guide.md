@@ -8,10 +8,12 @@ However, in this case, the buy & sell price for each item is local to the sign, 
 
 Trader signs should follow the following format: 
 
+```
 [trader]
 [amount] [material]
 [buy price] | [sell price]
 [currency]
+```
 
 Where:
 [amount] is the amount of the material that is bought and sold
