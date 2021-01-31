@@ -29,7 +29,6 @@ Args:
 import os
 from argparse import ArgumentParser, Action, ArgumentError
 from shutil import copyfile
-from urllib.request import urlretrieve
 import urllib.request
 
 
@@ -150,8 +149,8 @@ if stats == 'classes':
     print('Using classes for stats')
     plugins.append('rpk-class-lib-bukkit')
     plugins.append('rpk-classes-bukkit')
-    remove_if_exists(os.path.join(server_dir, 'plugins', 'rpk-stat-build-lib.jar'))
-    remove_if_exists(os.path.join(server_dir, 'plugins', 'rpk-stat-builds.jar'))
+    remove_if_exists(os.path.join(server_dir, 'plugins', 'rpk-stat-build-lib-bukkit.jar'))
+    remove_if_exists(os.path.join(server_dir, 'plugins', 'rpk-stat-builds-bukkit.jar'))
 elif stats == 'stat-builds':
     print('Using stat builds for stats')
     plugins.append('rpk-stat-build-lib-bukkit')
@@ -167,11 +166,16 @@ else:
 
 if use_worldedit:
     print('Using WorldEdit for selection')
-    urllib.request.URLopener.version = 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:72.0) Gecko/20100101 Firefox/72.0'
-    urlretrieve(
-        'https://dev.bukkit.org/projects/worldedit/files/latest',
-        os.path.join(server_dir, 'plugins/worldedit.jar')
-    )
+    # It seems like BukkitDev block scripts, so I've commented this for now. Download WorldEdit manually if using WorldEdit selection.
+    # req = urllib.request.Request('https://dev.bukkit.org/projects/worldedit/files/latest')
+    # req.add_header('User-Agent', 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:84.0) Gecko/20100101 Firefox/84.0')
+    # req.add_header('Accept', 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8')
+    # req.add_header('Accept-Encoding', 'gzip, deflate, br')
+    # req.add_header('Accept-Language', 'en-GB,en;q=0.5')
+    # resp = urllib.request.urlopen(req).read()
+    # worldedit_jar = open(os.path.join(server_dir, 'plugins', 'worldedit.jar'), 'w')
+    # worldedit_jar.write(resp)
+    # worldedit_jar.close()
     plugins.append('rpk-selection-worldedit-bukkit')
     remove_if_exists(os.path.join(server_dir, 'plugins', 'rpk-selection-bukkit.jar'))
 else:
@@ -204,5 +208,17 @@ for plugin in plugins:
     copyfile(
         os.path.join(code_dir, 'bukkit', plugin, 'build/libs', plugin + '-' + version + '-all.jar'),
         os.path.join(server_dir, 'plugins', plugin + '.jar')
+    )
+
+skills = [
+    'rpk-skill-fireball-bukkit'
+]
+
+print('Copying skills:\n - ' + '\n - '.join(skills))
+
+for skill in skills:
+    copyfile(
+        os.path.join(code_dir, 'bukkit/skills', skill, 'build/libs', skill + '-' + version + '-all.jar'),
+        os.path.join(server_dir, 'plugins', skill + '.jar')
     )
 ```
