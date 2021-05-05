@@ -23,6 +23,8 @@ database:
     username: rpkit
     password: secret
     dialect: MYSQL
+    minimum-idle: 3
+    maximum-pool-size: 3
 ```
 
 Some plugins may also include a web API. This is useful if you wish to have deep integration between your website and Minecraft server.
