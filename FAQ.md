@@ -8,3 +8,11 @@
 
 This is often caused by one or more plugins failing to load. Check your logs for "UnknownDependencyException: (plugin)" and install the required plugin(s).
 You can also reference [[Module Dependencies]] to see which modules are required for your desired setup.
+
+**Q:**
+
+> Do you support PlaceholderAPI?
+
+**A:**
+
+Support is planned, check #432 to see where development is.
