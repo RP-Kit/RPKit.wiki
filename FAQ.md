@@ -15,4 +15,4 @@ You can also reference [[Module Dependencies]] to see which modules are required
 
 **A:**
 
-Support is planned, see [https://github.com/RP-Kit/RPKit/issues/432](#432)
+Support is planned, see [#432](https://github.com/RP-Kit/RPKit/issues/432)
