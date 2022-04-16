@@ -35,6 +35,10 @@
   * delete-character-on-death: If set to true, setting a character to dead will delete them from the list of characters immediately, removing any information and preventing any later revival.
   * set-player-display-name: If set to true, changing character name also changes the display name of the player. Useful if you are using a chat plugin without built-in support for RPKit characters.
   * new-character-cooldown: How many milliseconds to wait between the creation of new characters. Can be bypassed with the permission `rpkit.characters.command.character.new.nocooldown`.
+* races: Race configuration settings. Each configuration section represents a race, and you may add or remove as many as you wish.
+  * Race name: The configuration section name is taken as the race name.
+    * min-age: The minimum age a race can set.
+    * max-age: The maximum age a race can set.
 * books: Configuration settings to modify book signing
   * change-author-on-sign: Whether to enable the functionality to alter the author
   * author-format: a format string. This can include `${character}` for the character name and `${player}` for the player name, along with any other characters.
