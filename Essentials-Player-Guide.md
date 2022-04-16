@@ -17,8 +17,10 @@
 * **/kit** - Claims a kit.
 * **/repair** - Repairs an item to max durability.
 * **/runas** - Runs a command as another player.
+* **/saveitem** - Saves an item to yaml so it can be used in configuration files
 * **/seen** - Checks the last time a player played on the server.
 * **/setspawn** - Sets the spawn location.
+* **/showitem** - Shows your currently held item to another player
 * **/smite** - Strikes lightning at a player's location.
 * **/spawn** - Teleports you to the spawn point.
 * **/spawnmob** - Spawns a mob.
