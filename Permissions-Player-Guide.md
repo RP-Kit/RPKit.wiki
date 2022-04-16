@@ -23,3 +23,7 @@ First, the groups assigned to the profile are assigned, then the groups assigned
 If a player does not have any groups assigned to their profile or active character, the default group is used, and any permissions assigned there are used.
 
 If neither the profile nor character groups have a value for the permission set, the default value for the permission is used (may be true, false, or op, determined by the plugin)
+
+# Reloding permissions
+
+You can reload the permissions config with **/permissions reload**. This will force a cache clear of all player and character groups and a re-load and re-application of all permissions groups, so may take a few seconds to complete if there are many players online, however it will not block the main thread so may be safely performed.
