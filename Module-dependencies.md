@@ -195,6 +195,13 @@
   * rpk-stat-lib-bukkit
     * Implementation (e.g. rpk-stats-bukkit)
   * rpk-monster-lib-bukkit
+* rpk-notification-lib-bukkit
+  * rpk-core-bukkit
+  * rpk-player-lib-bukkit
+* rpk-notifications-bukkit
+  * rpk-core-bukkit
+  * rpk-player-lib-bukkit
+  * rpk-notification-lib-bukkit
 * rpk-payment-lib-bukkit
   * rpk-core-bukkit
   * rpk-character-lib-bukkit
@@ -209,6 +216,8 @@
   * rpk-bank-lib-bukkit
     * Implementation (e.g. rpk-banks-bukkit)
   * rpk-payment-lib-bukkit
+  * rpk-notification-lib-bukkit
+    * Implementation (e.g. rpk-notifications-bukkit)
 * rpk-permissions-bukkit
   * rpk-core-bukkit
   * rpk-player-lib-bukkit
