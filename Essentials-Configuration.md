@@ -25,94 +25,98 @@
 # Permissions
 
 ```yml
-rpkit.essentials.sign.warp.create:
-    description: Allows you to create warp signs
-    default: op
-rpkit.essentials.command.back:
+permissions:
+  rpkit.essentials.command.back:
     description: Allows you to teleport to the last location teleported to
     default: op
-rpkit.essentials.command.clone:
+  rpkit.essentials.command.clone:
     description: Allows you to clone the item in your hand
     default: op
-rpkit.essentials.command.distance:
+  rpkit.essentials.command.distance:
     description: Allows you to check your distance to players
     default: true
-rpkit.essentials.command.enchant:
+  rpkit.essentials.command.enchant:
     description: Allows you to enchant items by command
     default: op
-rpkit.essentials.command.enchant.unsafe:
+  rpkit.essentials.command.enchant.unsafe:
     description: Allows you to add "unsafe" enchantments when enchanting by command
     default: op
-rpkit.essentials.command.feed:
+  rpkit.essentials.command.feed:
     description: Allows you to feed players
     default: op
-rpkit.essentials.command.fly:
+  rpkit.essentials.command.fly:
     description: Allows you to fly
     default: op
-rpkit.essentials.command.getbook:
+  rpkit.essentials.command.getbook:
     description: Allows you to get a book
     default: true
-rpkit.essentials.command.getsign:
+  rpkit.essentials.command.getsign:
     description: Allows you to get a sign
     default: true
-rpkit.essentials.command.heal:
+  rpkit.essentials.command.heal:
     description: Allows you to heal players
     default: op
-rpkit.essentials.command.inventory:
+  rpkit.essentials.command.inventory:
     description: Allows you to open other people's inventories
     default: op
-rpkit.essentials.command.item:
+  rpkit.essentials.command.item:
     description: Allows the spawning of items
     default: op
-rpkit.essentials.command.itemmeta:
+  rpkit.essentials.command.itemmeta:
     description: Allows you to modify item meta
     default: op
-rpkit.essentials.command.jump:
+  rpkit.essentials.command.jump:
     description: Allows you to jump to locations
     default: op
-rpkit.essentials.command.kit:
+  rpkit.essentials.command.kit:
     description: Allows you to claim kits
     default: op
-rpkit.essentials.command.repair:
+  rpkit.essentials.command.repair:
     description: Allows you to repair items
     default: op
-rpkit.essentials.command.runas:
+  rpkit.essentials.command.runas:
     description: Allows you to run a command as another player
     default: op
-rpkit.essentials.command.seen:
+  rpkit.essentials.command.saveitem:
+    description: Allows you to save items to YAML
+    default: op
+  rpkit.essentials.command.showitem:
+    description: Allows you to show others the item you are holding
+    default: true
+  rpkit.essentials.command.seen:
     description: Allows you to see when a player was last seen online
     default: op
-rpkit.essentials.command.setspawn:
+  rpkit.essentials.command.setspawn:
     description: Allows you to set the spawn
     default: op
-rpkit.essentials.command.smite:
+  rpkit.essentials.command.smite:
     description: Smites the player
     default: op
-rpkit.essentials.command.spawn:
+  rpkit.essentials.command.spawn:
     description: Allows you to teleport to the spawn
     default: op
-rpkit.essentials.command.spawner:
+  rpkit.essentials.command.spawner:
     description: Allows you to change the entity spawned by a spawner
     default: op
-rpkit.essentials.command.spawnmob:
+  rpkit.essentials.command.spawnmob:
     description: Allows you to spawn mobs
     default: op
-rpkit.essentials.command.speed:
+  rpkit.essentials.command.speed:
     description: Allows you to set your or someone elses flyspeed
     default: op
-rpkit.essentials.command.sudo:
+  rpkit.essentials.command.sudo:
     description: Allows you to run a command with elevated priveledges
     default: op
-rpkit.essentials.command.togglelogmessages:
+  rpkit.essentials.command.togglelogmessages:
     description: Allows you to toggle log in/out messages
     default: op
-rpkit.essentials.command.toggletracking:
+  rpkit.essentials.command.toggletracking:
     description: Allows you to hide from /track and /distance
     default: true
-rpkit.essentials.command.track:
+  rpkit.essentials.command.track:
     description: Allows you to track players
     default: true
-rpkit.essentials.command.unsign:
+  rpkit.essentials.command.unsign:
     description: Allows you to unsign books
     default: true
 ```
