@@ -1,7 +1,7 @@
 &raquo; [[Home]] &raquo; [[Notifications]] &raquo; Configuration
 
 ## Permissions
-```
+```yaml
 rpkit.notifications.command.notification.view:
   description: Allows viewing notifications
   default: true
