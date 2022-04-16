@@ -37,7 +37,7 @@
   * new-character-cooldown: How many milliseconds to wait between the creation of new characters. Can be bypassed with the permission `rpkit.characters.command.character.new.nocooldown`.
 * books: Configuration settings to modify book signing
   * change-author-on-sign: Whether to enable the functionality to alter the author
-  * author-format: a format string. This can include ${character} for the character name and ${player} for the player name, along with any other characters.
+  * author-format: a format string. This can include `${character}` for the character name and `${player}` for the player name, along with any other characters.
 
 # Recommended cache sizes
 
