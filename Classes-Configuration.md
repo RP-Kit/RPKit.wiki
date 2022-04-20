@@ -25,3 +25,13 @@ rpkit.classes.command.class.list:
     description: Allows listing classes
     default: true
 ```
+
+# Placeholders
+
+If you are using PlaceholderAPI, you may use the following placeholders:
+
+| Placeholder                  | Description                                                                |
+|------------------------------|----------------------------------------------------------------------------|
+| %rpkclasses_class%           | The name of the player's current character's class                         |
+| %rpkclasses_classexperience% | The amount of experience the player's current character has in their class |
+| %rpkclasses_classlevel%      | The level of the player's current character in their class                 |
