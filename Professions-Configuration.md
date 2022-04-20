@@ -104,3 +104,11 @@ rpkit.professions.command.profession.experience.view.other:
     description: Allows viewing other players' profession experience
     default: op
 ```
+
+# Placeholders
+
+If you are using PlaceholderAPI, you may use the following placeholders:
+
+| Placeholder                    | Description                                                 |
+|--------------------------------|-------------------------------------------------------------|
+| `%rpkprofessions_professions%` | A list of the player's current professions, comma-separated |
