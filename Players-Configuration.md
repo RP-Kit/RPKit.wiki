@@ -27,3 +27,12 @@ rpkit.players.command.account.link.minecraft:
     description: Allows linking Minecraft accounts
     default: true
 ```
+
+# Placeholders
+
+If you are using PlaceholderAPI, you may use the following placeholders:
+
+| Placeholder                      | Description                           |
+|----------------------------------|---------------------------------------|
+| `%rpkplayers_minecraftusername%` | Your Minecraft username               |
+| `%rpkplayers_profile%`           | Your profile, including discriminator |
