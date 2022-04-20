@@ -25,3 +25,11 @@ rpkit.experience.command.experience.setlevel:
     description: Allows setting level
     default: op
 ```
+
+# Placeholders
+
+If you are using PlaceholderAPI, you may use the following placeholders:
+
+| Placeholder                  | Description                                                |
+|------------------------------|------------------------------------------------------------|
+| `%rpkexperience_experience%` | The amount of experience the player's active character has |
