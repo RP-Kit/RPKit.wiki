@@ -57,3 +57,7 @@ rpkit.economy.sign.exchange:
     description: Allows creating exchange signs
     default: op
 ```
+
+# Placeholders
+
+If you are using PlaceholderAPI, you may use placeholders in the format `%rpkeconomy_money${currency}%`, where `${currency}` is the name of the currency you want to get. For example, `%rpkeconomy_moneygold%` would be the amount of money the player has in the currency 'gold'.
