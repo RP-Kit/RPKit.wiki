@@ -31,3 +31,7 @@ rpkit.stats.command.stats:
     description: Allows viewing stats
     default: true
 ```
+
+# Placeholders
+
+If you are using PlaceholderAPI, you may use placeholders in the format `%rpkstats_${stat}%`, where `${stat}` is the name of the stat. e.g. `%rpkstats_strength%`.
