@@ -164,10 +164,12 @@ rpkit.characters.command.race.list:
 
 If you are using PlaceholderAPI, you may use the following placeholders:
 
-`%rpkcharacters_charactername%` - The name of the player's current character
-`%rpkcharacters_charactergender%` - The gender of the player's current character
-`%rpkcharacters_characterage%` - The age of the player's current character
-`%rpkcharacters_characterrace%` - The race of the player's current character
-`%rpkcharacters_characterdescription%` - The description of the player's current character
-`%rpkcharacters_charactermana%` - The mana of the player's current character
-`%rpkcharacters_charactermaxmana%` - The maximum mana of the player's current character
+| Placeholder                            | Description                                        |
+|----------------------------------------|----------------------------------------------------|
+| `%rpkcharacters_charactername%`        | The name of the player's current character         |
+| `%rpkcharacters_charactergender%`      | The gender of the player's current character       |
+| `%rpkcharacters_characterage%`         | The age of the player's current character          |
+| `%rpkcharacters_characterrace%`        | The race of the player's current character         |
+| `%rpkcharacters_characterdescription%` | The description of the player's current character  |
+| `%rpkcharacters_charactermana%`        | The mana of the player's current character         |
+| `%rpkcharacters_charactermaxmana%`     | The maximum mana of the player's current character |
