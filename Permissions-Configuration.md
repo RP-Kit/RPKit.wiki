@@ -36,3 +36,12 @@ rpkit.permissions.command.charactergroup.remove:
     description: Allows removing groups from characters
     default: op
 ```
+
+# Placeholders
+
+If you are using PlaceholderAPI, you may use the following placeholders:
+
+| Placeholder                        | Description                                |
+|------------------------------------|--------------------------------------------|
+| `%rpkpermissions_profilegroups%`   | A comma-separated list of profile groups   |
+| `%rpkpermissions_charactergroups%` | A comma-separated list of character groups |
