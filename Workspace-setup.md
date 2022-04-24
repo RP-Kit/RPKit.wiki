@@ -136,7 +136,9 @@ plugins = [
     'rpk-monster-lib-bukkit',
     'rpk-monsters-bukkit',
     'rpk-language-lib-bukkit',
-    'rpk-languages-bukkit'
+    'rpk-languages-bukkit',
+    'rpk-notification-lib-bukkit',
+    'rpk-notifications-bukkit'
 ]
 
 
@@ -166,7 +168,6 @@ else:
 
 if use_worldedit:
     print('Using WorldEdit for selection')
-    # It seems like BukkitDev block scripts, so I've commented this for now. Download WorldEdit manually if using WorldEdit selection.
     # req = urllib.request.Request('https://dev.bukkit.org/projects/worldedit/files/latest')
     # req.add_header('User-Agent', 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:84.0) Gecko/20100101 Firefox/84.0')
     # req.add_header('Accept', 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8')
