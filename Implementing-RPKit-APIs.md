@@ -2,7 +2,7 @@
 
 ## Setup
 
-If you wish to implement RPKit APIs, you must depend on the library containing the provider interfaces you wish to implement. If you are making your own library, you must depend on core.
+If you wish to implement RPKit APIs, you must depend on the library containing the service interfaces you wish to implement. If you are making your own library, you must depend on core-bukkit, plus any libraries required for functionality you want to build upon.
 
 The maven repository can be found at https://repo.rpkit.com/repository/maven-releases/ and browsed at https://repo.rpkit.com/#browse/browse:maven-releases.
 
@@ -13,8 +13,8 @@ repositories {
 }
 
 dependencies {
-  implementation group: "com.rpkit", name: "rpk-core-bukkit", version: "1.8.0"
-  implementation group: "com.rpkit", name: "rpk-character-lib-bukkit", version: "1.8.0"
+  implementation group: "com.rpkit", name: "rpk-core-bukkit", version: "2.2.0"
+  implementation group: "com.rpkit", name: "rpk-character-lib-bukkit", version: "2.2.0"
 }
 ```
 
@@ -25,8 +25,8 @@ repositories {
 }
 
 dependencies {
-  "implementation"(group = "com.rpkit", name = "rpk-core-bukkit", version = "1.8.0")
-  "implementation"(group = "com.rpkit", name = "rpk-character-lib-bukkit", version = "1.8.0")
+  "implementation"(group = "com.rpkit", name = "rpk-core-bukkit", version = "2.2.0")
+  "implementation"(group = "com.rpkit", name = "rpk-character-lib-bukkit", version = "2.2.0")
 }
 ```
 
@@ -43,39 +43,37 @@ Maven:
   <dependency>
     <groupId>com.rpkit</groupId>
     <artifactId>rpk-core-bukkit</artifactId>
-    <version>1.8.0</version>
+    <version>2.2.0</version>
   </dependency>
   <dependency>
     <groupId>com.rpkit</groupId>
     <artifactId>rpk-character-lib-bukkit</artifactId>
-    <version>1.8.0</version>
+    <version>2.2.0</version>
   </dependency>
 </dependencies>
 ```
 
-Your main plugin class should extend RPKBukkitPlugin (as opposed to JavaPlugin), which allows access to "core" after your plugin has enabled (it isn't available within onEnable but after that it can be used)
+You can extend `RPKBukkitPlugin` (as opposed to `JavaPlugin`) for some convenience methods but this is not required since 2.0.0.
 
 ```java
 public class MyPlugin extends RPKBukkitPlugin {
 }
 ```
-## Service providers
+## Services
 
-Your plugin should call setServiceProviders with any service providers it provides in onEnable. These will then be registered with core.
+You can register services using the `Services` singleton. This will register it with the Bukkit services provider, and also notify any plugins waiting on the service's existence that it is ready.
 
 ```java
 @Override
 public void onEnable() {
-  setServiceProviders(new ServiceProvider[] {
-    new MyServiceProvider();
-  }
+  Services.INSTANCE.set(RPKCharacterService.class, new MyCharacterService());
 }
 ```
 
-Service providers should implement a service provider interface - these inherit from ServiceProvider and may be found in various libs. For example if you're making a custom character plugin, you can use rpk-character-lib's RPKCharacterProvider interface, and any plugins which use characters will automatically support it.
+Services must implement a service interface - these inherit from Service and may be found in various libs. For example if you're making a custom character plugin, you can use rpk-character-lib's `RPKCharacterService` interface, and any plugins which use characters will automatically support it.
 
 ```java
-public final class MyCharacterProvider implements RPKCharacterProvider {
+public final class MyCharacterService implements RPKCharacterService {
 
   private final MyPlugin plugin;
 
@@ -89,7 +87,7 @@ public final class MyCharacterProvider implements RPKCharacterProvider {
   }
   @Override
   public RPKCharacter getActiveCharacter(RPKMinecraftProfile minecraftProfile) {
-    return plugin.getCore().getDatabase().getTable(MyCharacterTable.class).get(minecraftProfile);
+    return plugin.getDatabase().getTable(MyCharacterTable.class).get(minecraftProfile);
   }
   // etc...
 }
@@ -97,133 +95,81 @@ public final class MyCharacterProvider implements RPKCharacterProvider {
 
 ## Database
 
-For database tables, RPKit provides a `Table` class that can be extended for any of your custom tables.
-Database tables should be registered in the main class in the `createTables` method.
+RPKit modules tend to use Flyway to manage migrations and jOOQ's typesafe query builders.
 
-```java
-public void createTables(Database database) throws SQLException {
-  database.addTable(new MyCharacterTable(database, this);
-}
-```
+If you are writing your own plugin you can follow this approach or you can use your own.
 
-```java
-public final class MyCharacterTable extends Table<RPKCharacter> {
-  public MyCharacterTable(Database database, MyPlugin plugin) {
-    super(database, RPKCharacter.class);
-  }
-
-  public void create() {
-    getDatabase().getCreate().createTableIfNotExists(RPKIT_CHARACTER)
-      .column(RPKIT_CHARACTER.ID, SQLDataType.INTEGER.identity(true))
-      .column(RPKIT_CHARACTER.NAME, SQLDataType.VARCHAR(256))
-      // etc
-      .constraints(
-        constraint("pk_rpkit_character").primaryKey(RPKIT_CHARACTER.ID)
-      )
-      .execute()
-  }
-
-  public void applyMigrations() {
-    if (getDatabase().getTableVersion(this) == null) {
-      getDatabase().setTableVersion(this, "1.7.0");
-    }
-    // Any handling for migrating from older versions of your database table...
-  }
-
-  // etc...
-```
-
-After creating your table and registering it with the database, you can now use it from within code:
-
-```java
-plugin.getCore().getDatabase().getTable(MyCharacterTable.class).insert(new MyCharacter());
-
-RPKCharacter character = plugin.getCore().getDatabase().getTable(MyCharacterTable.class).get(id);
-
-character.setName("Barbara");
-plugin.getCore().getDatabase().getTable(MyCharacterTable.class).update(character);
-
-plugin.getCore().getDatabase().getTable(MyCharacterTable.class).delete(character);
-```
+RPKit offers some convenience classes for interacting with the database. `Database` encapsulates connection pooling, migrations and table retrieval. `Table` represents a database table and may be retrieved from a `Database` instance.
+Each plugin may set up & use their own `Database`, or handle their own persistence in another manner.
 
 # Messages
 
-RPKit provides a messages instance for each plugin, which can be used to access messages set in the messages.yml file. It is recommended you use this when showing any text to the player.
-To set default messages override `setDefaultMessages` in your main plugin class.
+RPKit provides a `BukkitMessages` class for retrieving messages from the `messages.yml` file in a typesafe way. This allows servers running in other languages to translate all text within a plugin, or for servers to tweak wording and styling to give their server a custom "feel".
+
+Default messages should be set in a `messages.yml` file in the plugin's resources. Upon initialisation, `BukkitMessages` will save this automatically.
+
+Your extended messages class can then state which messages it expects, e.g.:
+
 ```java
-@Override
-public void setDefaultMessages() {
-  getMessages().setDefault("no-character", "&cYou do not have a character.");
+public final class MyMessages extends BukkitMessages {
+    public String getMySimpleMessage() {
+        return get("my-simple-message");
+    }
+    public static class MyComplexMessage {
+        private ParameterizedMessage message;
+        public MyComplexMessage(ParameterizedMessage message) {
+            this.message = message;
+        }
+        public String withParameters(String myParameterOne, String myParameterTwo) {
+            return message.withParameters(new HashMap<>() {{
+                put("my_parameter_one", myParameterOne);
+                put("my_parameter_two", myParameterTwo);
+            }});
+        }
+    }
+    public MyComplexMessage getMyComplexMessage() {
+        return new MyComplexMessage(getParameterized("my-complex-message"));
+    }
 }
 ```
 
-```java
-player.sendMessage(plugin.getMessages().get("no-character");
-```
+## Web
 
-# Servlets
+Since RPKit 2.x, RPKit plugins may provide their own web API, but there is no centrally-handled way of doing so any more.
+The previous web UI has been removed and we encourage servers to build their own websites around the provided web APIs.
 
-If you wish to provide web functionality, you may do so by setting the servlets in the onEnable.
+## Commands and Listeners
 
+`RPKBukkitPlugin` provides a convenience method to register multiple listeners in a shorter manner:
 ```java
 @Override
 public void onEnable() {
-  setServlets(new RPKServlet[] {
-    new MyServlet(this);
-  });
+    registerListeners(
+        new MyListener1(),
+        new MyListener2()
+    );
 }
 ```
 
+For commands, RPKit provides a server vendor-agnostic command class with typesafe results that can then be converted to work with a specific vendor.
+Commands will be launched in the main thread, but can perform asynchronous behaviour using `CompletableFuture` and return their result after completion without impacting the main thread.
+Commands that run entirely synchronously need only return `CompletableFuture.completedFuture()`.
 ```java
-public final class MyServlet extends RPKServlet {
-  private final MyPlugin plugin;
-  public MyServlet(MyPlugin plugin) {
-    this.plugin = plugin;
-  }
-
-  @Override
-  public String getUrl() {
-    return "/characters/"
-  }
-
-  @Override
-  public void doGet(HttpServletRequest req, HttpServletResponse resp) {
-    resp.setContentType("text/html");
-    resp.setStatus(HttpServletResponse.SC_OK);
-    StringBuilder templateBuilder = new StringBuilder();
-    Scanner scanner = new Scanner(getClass().getResourceAsStream("/web/characters.html");
-    while (scanner.hasNextLine()) {
-      templateBuilder.append(scanner.nextLine()).append('\n');
+public class MyCommand implements RPKCommandExecutor {
+    @Override
+    public CompletableFuture<CommandResult> onCommand(RPKCommandSender sender, String[] args) {
+        sender.sendMessage("Hi!");
+        return CompletableFuture.completedFuture(CommandSuccess.INSTANCE);
     }
-    VelocityContext velocityContext = new VelocityContext();
-    velocityContext.put("server", plugin.getCore().getWeb().getTitle());
-    velocityContext.put("navigationBar", plugin.getCore().getWeb().getNavigationBar());
-    velocityContext.put("activeProfile", null);
-    Velocity.evaluate(velocityContext, resp.getWriter(), "/web/characters.html", templateBuilder.toString());
-  }
-  }
-}
-```
-
-## Commands and listeners
-
-There are a couple of convenience methods to register commands and listeners in RPKBukkitPlugin - you may of course do this the standard Spigot/Bukkit way but you may find RPKit's methods easier to use:
-
-```
-@Override
-public void registerCommands() {
-  getCommand("mycommand").setExecutor(new MyCommandExecutor());
 }
 
-@Override
-public void registerListeners() {
-  registerListeners(
-    new MyListener(this),
-    new MyOtherListener(this)
-  );
+public class MyPlugin extends RPKBukkitPlugin {
+    @Override
+    public void onEnable() {
+        getCommand("mycommand").setExecutor(RPKBukkitCommandExecutorKt.toBukkit(new MyCommand()));
+    }
 }
 ```
-
 ## Custom character card fields
 
 With rpk-character-lib, you may provide custom character card fields that may be included in the character card template. For example, rpk-economy provides a money field that allows you to show a character's money on their character card.
@@ -262,12 +208,12 @@ public class MoneyField implements HideableCharacterCardField {
 
   @Override
   public boolean isHidden(RPKCharacter character) {
-    return plugin.getCore().getDatabase().getTable(MoneyHiddenTable.class).get(character) != null
+    return plugin.getDatabase().getTable(MoneyHiddenTable.class).get(character) != null
   }
 
   @Override
   public void setHidden(RPKCharacter character, boolean hidden) {
-    MoneyHiddenTable table = plugin.getCore().getDatabase().getTable(MoneyHiddenTable.class);
+    MoneyHiddenTable table = plugin.getDatabase().getTable(MoneyHiddenTable.class);
     if (hidden) {
       if (table.get(character) == null) {
         table.insert(new MoneyHidden(0, character);
@@ -283,48 +229,16 @@ public class MoneyField implements HideableCharacterCardField {
 }
 ```
 
-Character card registration is slightly tricky in that you don't know when a character card field provider will become available. It should be attempted when the plugin enables, and then when each plugin enables after that.
-
-For example, have a method to attempt initialisation, and a flag which records whether it has been enabled yet.
+Character card field registration may be performed as soon as the service becomes available by using `Services`:
 
 ```java
-private boolean moneyFieldInitialised = false;
-
-public void attemptCharacterCardFieldInitialisation() {
-  if (!moneyFieldInitialised) {
-    try {
-      getCore().getServiceManager().getServiceProvider(RPKCharacterCardFieldProvider.class)
-        .getCharacterCardFields().add(new MoneyField(this));
-      moneyFieldInitialised = true
-    } catch (UnregisteredServiceException ignore) {}
-  }
-}
-```
-
-then call this within your ```onPostEnable``` method and in a listener for PluginEnableEvent.
-
-```java
-@Override
-public void onPostEnable() {
-  attemptCharacterCardFieldInitialisation();
-}
-
-@EventHandler(priority = EventPriority.MONITOR)
-public void onPluginEnable(PluginEnableEvent event) {
-  if (event.getPlugin() instanceof RPKBukkitPlugin) {
-    attemptCharacterCardFieldInitialisation();
-  }
-}
-
-@Override
-public void onEnable() {
-  getServer().getPluginManager().registerEvents(this, this);
-}
+Services.INSTANCE.require(RPKCharacterCardFieldService.class)
+    .whenAvailable(service -> service.getCharacterCardFields().add(new MoneyField()));
 ```
 
 ## Custom stat variables
 
-Following a similar pattern to the above, but with rpk-stat-lib, you can make implementations of `RPKStatVariable`, and register them with `RPKStatVariableProvider`. These may then be used to calculate stats in the stat plugin.
+Following a similar pattern to the above, but with rpk-stat-lib, you can make implementations of `RPKStatVariable`, and register them with `RPKStatVariableService`. These may then be used to calculate stats in the stat plugin.
 
 ## Skills
 
