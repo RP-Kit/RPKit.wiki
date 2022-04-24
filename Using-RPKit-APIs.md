@@ -11,8 +11,8 @@ repositories {
 }
 
 dependencies {
-  implementation group: "com.rpkit", name: "rpk-core-bukkit", version: "1.8.0"
-  implementation group: "com.rpkit", name: "rpk-character-lib-bukkit", version: "1.8.0"
+  implementation group: "com.rpkit", name: "rpk-core-bukkit", version: "2.2.0"
+  implementation group: "com.rpkit", name: "rpk-character-lib-bukkit", version: "2.2.0"
 }
 ```
 
@@ -23,8 +23,8 @@ repositories {
 }
 
 dependencies {
-  "implementation"(group = "com.rpkit", name = "rpk-core-bukkit", version = "1.8.0")
-  "implementation"(group = "com.rpkit", name = "rpk-character-lib-bukkit", version = "1.8.0")
+  "implementation"(group = "com.rpkit", name = "rpk-core-bukkit", version = "2.2.0")
+  "implementation"(group = "com.rpkit", name = "rpk-character-lib-bukkit", version = "2.2.0")
 }
 ```
 
@@ -41,24 +41,17 @@ Maven:
   <dependency>
     <groupId>com.rpkit</groupId>
     <artifactId>rpk-core-bukkit</artifactId>
-    <version>1.8.0</version>
+    <version>2.2.0</version>
   </dependency>
   <dependency>
     <groupId>com.rpkit</groupId>
     <artifactId>rpk-character-lib-bukkit</artifactId>
-    <version>1.8.0</version>
+    <version>2.2.0</version>
   </dependency>
 </dependencies>
 ```
 
-Now that we have these, in order to access core, you currently need to extend `RPKBukkitPlugin` in your main class:
-
-```java
-public class MyPlugin extends RPKBukkitPlugin {
-}
-```
-
-You can now access the core instance from your plugin instance, and use any service providers provided by RPKit. Here's an example listener that uses character data:
+You can use the `Services` singleton to access RPKit services. Here's an example join listener that uses information from `RPKCharacterService`:
 
 ```java
 public final class PlayerJoinListener implements Listener {
@@ -70,15 +63,21 @@ public final class PlayerJoinListener implements Listener {
 
   @EventHandler
   public void onPlayerJoin(PlayerJoinEvent event) {
-    final RPKMinecraftProfileProvider minecraftProfileProvider = plugin.getCore().getServiceManager().getServiceProvider(RPKMinecraftProfileProvider.class);
-    final RPKMinecraftProfile minecraftProfile = minecraftProfileProvider.getMinecraftProfile(event.getPlayer());
+    final RPKMinecraftProfileService minecraftProfileService = Services.INSTANCE.get(RPKMinecraftProfileProvider.class);
+    if (minecraftProfileService == null) return;
+    final RPKMinecraftProfile minecraftProfile = minecraftProfileProvider.getPreloadedMinecraftProfile(event.getPlayer());
     if (minecraftProfile == null) return;
 
-    final RPKCharacterProvider characterProvider = plugin.getCore().getServiceManager().getServiceProvider(RPKCharacterProvider.class);
-    final RPKCharacter character = characterProvider.getActiveCharacter(minecraftProfile);
+    final RPKCharacterService characterService = Services.INSTANCE.get(RPKCharacterService.class);
+    if (characterService == null) return;
+    final RPKCharacter character = characterProvider.getPreloadedActiveCharacter(minecraftProfile);
     if (character == null) return;
 
     event.getPlayer().sendMessage("Hello, " + character.getName());
   }
 }
 ```
+
+Data is preloaded on `AsyncPlayerPreLoginEvent`, so by the time you get to join, any relevant information is already available.
+For offline players or information that is deemed less relevant, you may use the non-preloaded version of methods (which return `CompletableFuture`s).
+When using this, be careful not to interact with any Bukkit APIs (beyond, perhaps, sendMessage and schedulers) as modifying game state is not guaranteed to be threadsafe. You can, however, schedule tasks to be run on the main thread to achieve the outcomes you want.
