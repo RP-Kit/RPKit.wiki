@@ -38,7 +38,7 @@ For most servers that do not have their own developer, you should install the li
 Yes, kind of.
 
 For normal operation, RPKit requires some features beyond the base Bukkit permissions API. This includes offline permissions lookups. LuckPerms supports this, but the Bukkit permissions API doesn't.
-RPKit uses its own library, rpk-permissions-lib, for this kind of operation. In order to link LuckPerms and rpk-permissions-lib, an additional plugin is required, called "luckperms-rpkit-bridge".
+RPKit uses its own library, rpk-permissions-lib, for this kind of operation. In order to link LuckPerms and rpk-permissions-lib, an additional plugin is required, called "luckperms-rpkit-bridge". This has historically been distributed on-demand through the Discord.
 
 So while for most servers I'd recommend using rpk-permissions-lib + rpk-permissions, if you have an existing setup you're happy with that uses LuckPerms, you can use rpk-permissions-lib + luckperms-rpkit-bridge + LuckPerms.
 
