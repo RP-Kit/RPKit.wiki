@@ -15,7 +15,7 @@ You can also reference [[Module Dependencies]] to see which modules are required
 
 **A:**
 
-Support is planned, see [#432](https://github.com/RP-Kit/RPKit/issues/432)
+Yes! Each plugin with placeholders lists them on its respective configuration page, for instance see https://github.com/RP-Kit/RPKit/wiki/Characters-Configuration#placeholders
 
 **Q:**
 
@@ -28,3 +28,18 @@ This means servers can write their own plugins for common functionality, e.g. ch
 You need the lib plugins for the areas of functionality you want to support. See [[Module Dependencies]] for which ones you need.
 
 For most servers that do not have their own developer, you should install the lib plugin and the reference implementation. For example, if you want character cards, this would mean installing rpk-character-lib and rpk-characters.
+
+**Q:**
+
+> I'm using LuckPerms. Do you support that?
+
+**A:**
+
+Yes, kind of.
+
+For normal operation, RPKit requires some features beyond the base Bukkit permissions API. This includes offline permissions lookups. LuckPerms supports this, but the Bukkit permissions API doesn't.
+RPKit uses its own library, rpk-permissions-lib, for this kind of operation. In order to link LuckPerms and rpk-permissions-lib, an additional plugin is required, called "luckperms-rpkit-bridge".
+
+So while for most servers I'd recommend using rpk-permissions-lib + rpk-permissions, if you have an existing setup you're happy with that uses LuckPerms, you can use rpk-permissions-lib + luckperms-rpkit-bridge + LuckPerms.
+
+rpk-permissions additionally supports character-dependent permissions, which aren't a feature of LuckPerms since LuckPerms isn't aware of the character system (and doesn't need to be). This means you can assign permissions groups to a character, for instance if a player gains access to certain commands for managing tax as a monarch, or gains access to commands for vampirism from another plugin when they are a vampire.
