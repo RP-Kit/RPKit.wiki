@@ -11,6 +11,14 @@ You can also reference [[Module Dependencies]] to see which modules are required
 
 **Q:**
 
+> I can't build! How do I fix that?
+
+**A:**
+
+Players without a character are blocked from interacting with the world in any way. In order to start building, you need to create a character with `/character new`
+
+**Q:**
+
 > Do you support PlaceholderAPI?
 
 **A:**
