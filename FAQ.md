@@ -9,6 +9,8 @@
 This is often caused by one or more plugins failing to load. Check your logs for "UnknownDependencyException: (plugin)" and install the required plugin(s).
 You can also reference [[Module Dependencies]] to see which modules are required for your desired setup.
 
+
+
 **Q:**
 
 > I can't build! How do I fix that?
@@ -17,6 +19,8 @@ You can also reference [[Module Dependencies]] to see which modules are required
 
 Players without a character are blocked from interacting with the world in any way. In order to start building, you need to create a character with `/character new`
 
+
+
 **Q:**
 
 > Do you support PlaceholderAPI?
@@ -24,6 +28,8 @@ Players without a character are blocked from interacting with the world in any w
 **A:**
 
 Yes! Each plugin with placeholders lists them on its respective configuration page, for instance see https://github.com/RP-Kit/RPKit/wiki/Characters-Configuration#placeholders
+
+
 
 **Q:**
 
@@ -36,6 +42,8 @@ This means servers can write their own plugins for common functionality, e.g. ch
 You need the lib plugins for the areas of functionality you want to support. See [[Module Dependencies]] for which ones you need.
 
 For most servers that do not have their own developer, you should install the lib plugin and the reference implementation. For example, if you want character cards, this would mean installing rpk-character-lib and rpk-characters.
+
+
 
 **Q:**
 
