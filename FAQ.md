@@ -10,6 +10,8 @@ This is often caused by one or more plugins failing to load. Check your logs for
 You can also reference [[Module Dependencies]] to see which modules are required for your desired setup.
 
 
+***
+
 
 **Q:**
 
@@ -19,7 +21,7 @@ You can also reference [[Module Dependencies]] to see which modules are required
 
 Players without a character are blocked from interacting with the world in any way. In order to start building, you need to create a character with `/character new`
 
-
+***
 
 **Q:**
 
@@ -29,7 +31,7 @@ Players without a character are blocked from interacting with the world in any w
 
 Yes! Each plugin with placeholders lists them on its respective configuration page, for instance see https://github.com/RP-Kit/RPKit/wiki/Characters-Configuration#placeholders
 
-
+***
 
 **Q:**
 
@@ -43,7 +45,7 @@ You need the lib plugins for the areas of functionality you want to support. See
 
 For most servers that do not have their own developer, you should install the lib plugin and the reference implementation. For example, if you want character cards, this would mean installing rpk-character-lib and rpk-characters.
 
-
+***
 
 **Q:**
 
