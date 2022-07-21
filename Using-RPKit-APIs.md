@@ -27,7 +27,7 @@ repositories {
 
 dependencies {
   "implementation"(group = "com.rpkit", name = "rpk-core-bukkit", version = "2.3.2", classifier = "all")
-"implementation"(group = "com.rpkit", name = "rpk-player-lib-bukkit", version = "2.3.2", classifier = "all")
+  "implementation"(group = "com.rpkit", name = "rpk-player-lib-bukkit", version = "2.3.2", classifier = "all")
   "implementation"(group = "com.rpkit", name = "rpk-character-lib-bukkit", version = "2.3.2", classifier = "all)
 }
 ```
