@@ -11,8 +11,9 @@ repositories {
 }
 
 dependencies {
-  implementation group: "com.rpkit", name: "rpk-core-bukkit", version: "2.2.0"
-  implementation group: "com.rpkit", name: "rpk-character-lib-bukkit", version: "2.2.0"
+  implementation group: "com.rpkit", name: "rpk-core-bukkit", version: "2.3.2", classifier: "all"
+  implementation group: "com.rpkit", name: "rpk-player-lib-bukkit", version: "2.3.2", classifier: "all"
+  implementation group: "com.rpkit", name: "rpk-character-lib-bukkit", version: "2.3.2", classifier: "all"
 }
 ```
 
@@ -23,8 +24,9 @@ repositories {
 }
 
 dependencies {
-  "implementation"(group = "com.rpkit", name = "rpk-core-bukkit", version = "2.2.0")
-  "implementation"(group = "com.rpkit", name = "rpk-character-lib-bukkit", version = "2.2.0")
+  "implementation"(group = "com.rpkit", name = "rpk-core-bukkit", version = "2.3.2", classifier = "all")
+"implementation"(group = "com.rpkit", name = "rpk-player-lib-bukkit", version = "2.3.2", classifier = "all)
+  "implementation"(group = "com.rpkit", name = "rpk-character-lib-bukkit", version = "2.3.2", classifier = "all)
 }
 ```
 
@@ -41,12 +43,20 @@ Maven:
   <dependency>
     <groupId>com.rpkit</groupId>
     <artifactId>rpk-core-bukkit</artifactId>
-    <version>2.2.0</version>
+    <version>2.3.2</version>
+    <classifier>all</classifier>
+  </dependency>
+  <dependency>
+    <groupId>com.rpkit</groupId>
+    <artifactId>rpk-player-lib-bukkit</artifactId>
+    <version>2.3.2</version>
+    <classifier>all</classifier>
   </dependency>
   <dependency>
     <groupId>com.rpkit</groupId>
     <artifactId>rpk-character-lib-bukkit</artifactId>
-    <version>2.2.0</version>
+    <version>2.3.2</version>
+    <classifier>all</classifier>
   </dependency>
 </dependencies>
 ```
