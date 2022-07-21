@@ -2,7 +2,7 @@
 
 In order to use RPKit APIs in your own plugins, first determine what area of functionality you need - since the libraries are modular, you will have to determine which ones you need to use. For example, if you wanted to get character information, you would need to use rpk-character-lib. If you needed to use economy information, you would need to use rpk-economy-lib, and so forth.
 
-Next, add a dependency on the libraries you need - you will need to depend on rpk-core-bukkit, plus any libraries. You do not need a dependency on any of the implementations.
+Next, add a dependency on the libraries you need - you will need to depend on rpk-core-bukkit, plus any libraries. You do not need a dependency on any of the implementations. Transitive dependencies (that is, dependencies of dependencies) are not directly exposed, so if you wish to use services included in player-lib, you will need to depend on both player-lib and character-lib rather than character-lib alone.
 
 Gradle Groovy DSL:
 ```groovy
