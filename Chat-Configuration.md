@@ -4,29 +4,228 @@
 
 * chat-channels: Creating a section under here creates a new chat channel. You may have as many or as few chat channels as you wish.
   * chat-channel:
-    * color: The colour of the chat channel. This will be matched as closely as possible to Minecraft colours while in game, and used directly where possible (e.g. web)
+    * color: The colour of the chat channel.
       * red: The red value of the colour
       * green: The green value of the colour
       * blue: The blue value of the colour
     * radius: From how far away players should be able to hear messages sent to this channel. Measured in blocks. Setting to -1 means messages are global. If the channel uses a garble component, this should be the maximum range at which the message should be heard at all, and be larger than the garble range.
-    * directed-pipeline: A list of components for messages to be passed through for each player the message is directed to. This is run individually for each recipient of the message.
-      * ==: DirectedFormatComponent: Formats a message for an individual recipient
-        * format: How to format the message. This may use the following variables:
-          * $message: The message as received from the last component in the pipeline. If there are no messages that change the message, it will be the raw message as it was sent, with no player information etc.
-          * $sender-prefix: The prefix of the sender. This is decided by the configured prefixes, and the permissions assigned to the sender
-          * $sender-player: The name of the player sending the message. This will be according to the profile, so if a player has multiple Minecraft accounts linked to the same profile, it will use the profile's name as opposed to the Minecraft username.
-          * $sender-character: The name of the active character of the player sending the message.
-          * $receiver-prefix: The prefix of the receiver. This is decided by the configured prefixes, and the permissions assigned to the receiver.
-          * $receiver-player: The name of the player receiving the message. This will be according to the profile, so if a player has multiple Minecraft accounts linked to the same profile, it was use the profile's name as opposed to the Minecraft username.
-          * $receiver-character: The name of the active character of the player receiving the message.
-          * $channel: The name of the channel the message is being sent to
-          * $color/$colour: The colour code of the channel.
+    * directed-pre-format-pipeline: A list of components for messages to be passed through for each player the message is directed to. This is run individually for each recipient of the message, prior to the format being run, so at this stage, messages are still in text form and you can perform various manipulations.
       * ==: DrunkenSlurComponent: Slurs a message when characters are drunk
         * drunkenness: How drunk a character should be to start slurring messages.
       * ==: GarbleComponent: Garbles a message when characters are far away
         * clear-radius: How far away should a message be completely clear in this channel before garble starts happening.
       * ==: LanguageComponent: Allows messages to be sent in languages the player character understands by starting them with the language in square brackets. Languages are passed through a cypher if the receiver does not understand the language. The receiver's understanding is then increased by a random amount based on their race.
       * ==: RadiusFilterComponent: Cancels messages where the recipient is too far away from the sender. The radius used is the radius of the chat channel.
+    * format: This is the format applied to directed messages after processing by the pre-format pipeline has finished, and prior to being processed by the post-format pipeline.
+      * ==: ChannelPart: The name of the channel
+        * font: The resource location of the [font](https://minecraft.fandom.com/wiki/Resource_pack#Fonts) for this component in the resource pack within assets/<namespace>/font. Defaults to "minecraft:default". Optional.
+        * color: The hex colour code. Optional.
+        * bold: Whether the text should be displayed as bold. true/false. Optional.
+        * italic: Whether the text should be displayed as italic. true/false. Optional.
+        * underlined: Whether the text should be displayed as underlined. true/false. Optional.
+        * strikethrough: Whether the text should be displayed as strikethroughed. true/false. Optional.
+        * obfuscated: Whether the text should be displayed as obfuscated. true/false. Optional.
+        * insertion: When the text is shift-clicked by a player, this string is inserted in their chat input. It does not overwrite any existing text the player was writing. Optional.
+        * hover: A hover action. Optional.
+          * ==: ShowTextHoverAction: Show some text on hover.
+            * text: A list of format parts.
+        * click: A click action. Optional.
+          * ==: CopyToClipboardClickAction: Copies some text to the clipboard.
+            * text: The text to copy to the clipboard. String.
+          * ==: OpenFileClickAction: Opens a file.
+            * file: The path to the file on the user's computer.
+          * ==: OpenURLClickAction: Opens a URL.
+            * url: The URL to open in the user's browser.
+          * ==: RunCommandClickAction: Runs a command.
+            * command: The command to run.
+          * ==: SuggestCommandClickAction: Pre-fills a command to be run.
+            * command: The command to suggest.
+      * ==: MessagePart: The message that has been sent.
+        * font: The resource location of the [font](https://minecraft.fandom.com/wiki/Resource_pack#Fonts) for this component in the resource pack within assets/<namespace>/font. Defaults to "minecraft:default". Optional.
+        * color: The hex colour code. Optional.
+        * bold: Whether the text should be displayed as bold. true/false. Optional.
+        * italic: Whether the text should be displayed as italic. true/false. Optional.
+        * underlined: Whether the text should be displayed as underlined. true/false. Optional.
+        * strikethrough: Whether the text should be displayed as strikethroughed. true/false. Optional.
+        * obfuscated: Whether the text should be displayed as obfuscated. true/false. Optional.
+        * insertion: When the text is shift-clicked by a player, this string is inserted in their chat input. It does not overwrite any existing text the player was writing. Optional.
+        * hover: A hover action. Optional.
+          * ==: ShowTextHoverAction: Show some text on hover.
+            * text: A list of format parts.
+        * click: A click action. Optional.
+          * ==: CopyToClipboardClickAction: Copies some text to the clipboard.
+            * text: The text to copy to the clipboard. String.
+          * ==: OpenFileClickAction: Opens a file.
+            * file: The path to the file on the user's computer.
+          * ==: OpenURLClickAction: Opens a URL.
+            * url: The URL to open in the user's browser.
+          * ==: RunCommandClickAction: Runs a command.
+            * command: The command to run.
+          * ==: SuggestCommandClickAction: Pre-fills a command to be run.
+            * command: The command to suggest.
+      * ==: ReceiverCharacterNamePart: The name of the character currently being played by the receiver of the message.
+        * font: The resource location of the [font](https://minecraft.fandom.com/wiki/Resource_pack#Fonts) for this component in the resource pack within assets/<namespace>/font. Defaults to "minecraft:default". Optional.
+        * color: The hex colour code. Optional.
+        * bold: Whether the text should be displayed as bold. true/false. Optional.
+        * italic: Whether the text should be displayed as italic. true/false. Optional.
+        * underlined: Whether the text should be displayed as underlined. true/false. Optional.
+        * strikethrough: Whether the text should be displayed as strikethroughed. true/false. Optional.
+        * obfuscated: Whether the text should be displayed as obfuscated. true/false. Optional.
+        * insertion: When the text is shift-clicked by a player, this string is inserted in their chat input. It does not overwrite any existing text the player was writing. Optional.
+        * hover: A hover action. Optional.
+          * ==: ShowTextHoverAction: Show some text on hover.
+            * text: A list of format parts.
+        * click: A click action. Optional.
+          * ==: CopyToClipboardClickAction: Copies some text to the clipboard.
+            * text: The text to copy to the clipboard. String.
+          * ==: OpenFileClickAction: Opens a file.
+            * file: The path to the file on the user's computer.
+          * ==: OpenURLClickAction: Opens a URL.
+            * url: The URL to open in the user's browser.
+          * ==: RunCommandClickAction: Runs a command.
+            * command: The command to run.
+          * ==: SuggestCommandClickAction: Pre-fills a command to be run.
+            * command: The command to suggest.
+      * ==: ReceiverPrefix: The prefix of the player receiving the message.
+        * font: The resource location of the [font](https://minecraft.fandom.com/wiki/Resource_pack#Fonts) for this component in the resource pack within assets/<namespace>/font. Defaults to "minecraft:default". Optional.
+        * color: The hex colour code. Optional.
+        * bold: Whether the text should be displayed as bold. true/false. Optional.
+        * italic: Whether the text should be displayed as italic. true/false. Optional.
+        * underlined: Whether the text should be displayed as underlined. true/false. Optional.
+        * strikethrough: Whether the text should be displayed as strikethroughed. true/false. Optional.
+        * obfuscated: Whether the text should be displayed as obfuscated. true/false. Optional.
+        * insertion: When the text is shift-clicked by a player, this string is inserted in their chat input. It does not overwrite any existing text the player was writing. Optional.
+        * hover: A hover action. Optional.
+          * ==: ShowTextHoverAction: Show some text on hover.
+            * text: A list of format parts.
+        * click: A click action. Optional.
+          * ==: CopyToClipboardClickAction: Copies some text to the clipboard.
+            * text: The text to copy to the clipboard. String.
+          * ==: OpenFileClickAction: Opens a file.
+            * file: The path to the file on the user's computer.
+          * ==: OpenURLClickAction: Opens a URL.
+            * url: The URL to open in the user's browser.
+          * ==: RunCommandClickAction: Runs a command.
+            * command: The command to run.
+          * ==: SuggestCommandClickAction: Pre-fills a command to be run.
+            * command: The command to suggest.
+      * ==: ReceiverProfileNamePart: The profile name of the receiver of the message
+        * font: The resource location of the [font](https://minecraft.fandom.com/wiki/Resource_pack#Fonts) for this component in the resource pack within assets/<namespace>/font. Defaults to "minecraft:default". Optional.
+        * color: The hex colour code. Optional.
+        * bold: Whether the text should be displayed as bold. true/false. Optional.
+        * italic: Whether the text should be displayed as italic. true/false. Optional.
+        * underlined: Whether the text should be displayed as underlined. true/false. Optional.
+        * strikethrough: Whether the text should be displayed as strikethroughed. true/false. Optional.
+        * obfuscated: Whether the text should be displayed as obfuscated. true/false. Optional.
+        * insertion: When the text is shift-clicked by a player, this string is inserted in their chat input. It does not overwrite any existing text the player was writing. Optional.
+        * hover: A hover action. Optional.
+          * ==: ShowTextHoverAction: Show some text on hover.
+            * text: A list of format parts.
+        * click: A click action. Optional.
+          * ==: CopyToClipboardClickAction: Copies some text to the clipboard.
+            * text: The text to copy to the clipboard. String.
+          * ==: OpenFileClickAction: Opens a file.
+            * file: The path to the file on the user's computer.
+          * ==: OpenURLClickAction: Opens a URL.
+            * url: The URL to open in the user's browser.
+          * ==: RunCommandClickAction: Runs a command.
+            * command: The command to run.
+          * ==: SuggestCommandClickAction: Pre-fills a command to be run.
+            * command: The command to suggest.
+      * ==: SenderCharacterNamePart: The name of the character currently being played by the sender of the message
+        * font: The resource location of the [font](https://minecraft.fandom.com/wiki/Resource_pack#Fonts) for this component in the resource pack within assets/<namespace>/font. Defaults to "minecraft:default". Optional.
+        * color: The hex colour code. Optional.
+        * bold: Whether the text should be displayed as bold. true/false. Optional.
+        * italic: Whether the text should be displayed as italic. true/false. Optional.
+        * underlined: Whether the text should be displayed as underlined. true/false. Optional.
+        * strikethrough: Whether the text should be displayed as strikethroughed. true/false. Optional.
+        * obfuscated: Whether the text should be displayed as obfuscated. true/false. Optional.
+        * insertion: When the text is shift-clicked by a player, this string is inserted in their chat input. It does not overwrite any existing text the player was writing. Optional.
+        * hover: A hover action. Optional.
+          * ==: ShowTextHoverAction: Show some text on hover.
+            * text: A list of format parts.
+        * click: A click action. Optional.
+          * ==: CopyToClipboardClickAction: Copies some text to the clipboard.
+            * text: The text to copy to the clipboard. String.
+          * ==: OpenFileClickAction: Opens a file.
+            * file: The path to the file on the user's computer.
+          * ==: OpenURLClickAction: Opens a URL.
+            * url: The URL to open in the user's browser.
+          * ==: RunCommandClickAction: Runs a command.
+            * command: The command to run.
+          * ==: SuggestCommandClickAction: Pre-fills a command to be run.
+            * command: The command to suggest.
+      * ==: SenderPrefixPart: The prefix of the player sending the message
+        * font: The resource location of the [font](https://minecraft.fandom.com/wiki/Resource_pack#Fonts) for this component in the resource pack within assets/<namespace>/font. Defaults to "minecraft:default". Optional.
+        * color: The hex colour code. Optional.
+        * bold: Whether the text should be displayed as bold. true/false. Optional.
+        * italic: Whether the text should be displayed as italic. true/false. Optional.
+        * underlined: Whether the text should be displayed as underlined. true/false. Optional.
+        * strikethrough: Whether the text should be displayed as strikethroughed. true/false. Optional.
+        * obfuscated: Whether the text should be displayed as obfuscated. true/false. Optional.
+        * insertion: When the text is shift-clicked by a player, this string is inserted in their chat input. It does not overwrite any existing text the player was writing. Optional.
+        * hover: A hover action. Optional.
+          * ==: ShowTextHoverAction: Show some text on hover.
+            * text: A list of format parts.
+        * click: A click action. Optional.
+          * ==: CopyToClipboardClickAction: Copies some text to the clipboard.
+            * text: The text to copy to the clipboard. String.
+          * ==: OpenFileClickAction: Opens a file.
+            * file: The path to the file on the user's computer.
+          * ==: OpenURLClickAction: Opens a URL.
+            * url: The URL to open in the user's browser.
+          * ==: RunCommandClickAction: Runs a command.
+            * command: The command to run.
+          * ==: SuggestCommandClickAction: Pre-fills a command to be run.
+            * command: The command to suggest.
+      * ==: SenderProfileNamePart: The profile name of sender of the message
+        * font: The resource location of the [font](https://minecraft.fandom.com/wiki/Resource_pack#Fonts) for this component in the resource pack within assets/<namespace>/font. Defaults to "minecraft:default". Optional.
+        * color: The hex colour code. Optional.
+        * bold: Whether the text should be displayed as bold. true/false. Optional.
+        * italic: Whether the text should be displayed as italic. true/false. Optional.
+        * underlined: Whether the text should be displayed as underlined. true/false. Optional.
+        * strikethrough: Whether the text should be displayed as strikethroughed. true/false. Optional.
+        * obfuscated: Whether the text should be displayed as obfuscated. true/false. Optional.
+        * insertion: When the text is shift-clicked by a player, this string is inserted in their chat input. It does not overwrite any existing text the player was writing. Optional.
+        * hover: A hover action. Optional.
+          * ==: ShowTextHoverAction: Show some text on hover.
+            * text: A list of format parts.
+        * click: A click action. Optional.
+          * ==: CopyToClipboardClickAction: Copies some text to the clipboard.
+            * text: The text to copy to the clipboard. String.
+          * ==: OpenFileClickAction: Opens a file.
+            * file: The path to the file on the user's computer.
+          * ==: OpenURLClickAction: Opens a URL.
+            * url: The URL to open in the user's browser.
+          * ==: RunCommandClickAction: Runs a command.
+            * command: The command to run.
+          * ==: SuggestCommandClickAction: Pre-fills a command to be run.
+            * command: The command to suggest.
+      * ==: TextPart: Plain, pre-specified text.
+        * text: The text to display. String. Required.
+        * font: The resource location of the [font](https://minecraft.fandom.com/wiki/Resource_pack#Fonts) for this component in the resource pack within assets/<namespace>/font. Defaults to "minecraft:default". Optional.
+        * color: The hex colour code. Optional.
+        * bold: Whether the text should be displayed as bold. true/false. Optional.
+        * italic: Whether the text should be displayed as italic. true/false. Optional.
+        * underlined: Whether the text should be displayed as underlined. true/false. Optional.
+        * strikethrough: Whether the text should be displayed as strikethroughed. true/false. Optional.
+        * obfuscated: Whether the text should be displayed as obfuscated. true/false. Optional.
+        * insertion: When the text is shift-clicked by a player, this string is inserted in their chat input. It does not overwrite any existing text the player was writing. Optional.
+        * hover: A hover action. Optional.
+          * ==: ShowTextHoverAction: Show some text on hover.
+            * text: A list of format parts.
+        * click: A click action. Optional.
+          * ==: CopyToClipboardClickAction: Copies some text to the clipboard.
+            * text: The text to copy to the clipboard. String.
+          * ==: OpenFileClickAction: Opens a file.
+            * file: The path to the file on the user's computer.
+          * ==: OpenURLClickAction: Opens a URL.
+            * url: The URL to open in the user's browser.
+          * ==: RunCommandClickAction: Runs a command.
+            * command: The command to run.
+          * ==: SuggestCommandClickAction: Pre-fills a command to be run.
+            * command: The command to suggest.
+    * directed-post-format-pipeline: A list of components for messages to be passed through for each player the message is directed to. This is run individually for each recipient of the message, after the format has been run, so at this stage, the messages has been converted to chat components (with hover/click elements etc)
       * ==: SendMessageComponent: Sends messages (as long as they haven't been cancelled by an earlier component) to the recipient of the message
       * ==: SnoopComponent: For messages where they _have_ been cancelled, send them anyway if the recipient is currently snooping.
     * undirected-pipeline: A list of components for messages to be passed to once for each individual message. This allows for functionality such as logging, or bridging to other platforms such as IRC, Discord or the web.
@@ -34,7 +233,7 @@
         * irc-channel: The IRC channel to send messages to
         * irc-whitelisted: Whether the IRC channel should be whitelisted. This is currently restricted to people who have Voice/HOP/OP.
       * ==: DiscordComponent: Send messages to a Discord channel
-        * discord-channel: The name of the Discord channel to send messages to
+        * discord-channel-id: The ID of the channel to send messages to
       * ==: LogComponent: Writes messages to a log. Logs are stored in plugins/rpk-chat-bukkit/logs/, are separated into dated folders, in which there is a log for each channel with a log component.
       * ==: UndirectedFormatComponent: Formats messages for undirected recipients (e.g. logging)
         * format: How to format the message. This may use the following variables:
@@ -44,8 +243,12 @@
           * $sender-character: The name of the active character of the player sending the message.
           * $channel: The name of the channel the message is being sent to
           * $color/$colour: The colour code of the channel.
-      * ==: WebComponent: Sends messages to the web.
+      * ==: WebComponent: Sends messages to the web. At the current time, this does nothing, as the websocket protocol for chat messages has not been defined. Up until 1.9.x this interfaced with the built-in web UI.
     * joined-by-default: Whether players should be listening to the channel by default.
+* match-patterns:
+  * Each section in here is a [regular expression](https://medium.com/geekculture/regular-expressions-for-non-programmers-ed2047d2181f)
+    * groups: Each of the groups matched by the regular expression. Groups are surrounded in brackets (That's '(' and ')') and numbered from the first to the last, with the first being '1'.
+      * group id: The key is the group ID from the regular expression. The value is the name of the channel to direct parts of messages that match the regular expression to.
 * irc: Settings related to IRC functionality
   * enabled: Whether to connect to the IRC server or not. Setting this to false disables all IRC functionality. You should not attempt to use IRC components for chat channels with this disabled.
   * name: What nickname to use for the IRC bot. This should usually be the name of your server.
