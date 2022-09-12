@@ -11,7 +11,7 @@ Some channels may be muted or unmuted. Many server owners decide to allow you to
 
 # Chat groups
 
-Sometimes you may wish to have a chat group with friends you play with. This is similar in functionality to a Skype or Discord group chat, but has the convenience of being in-game.
+Sometimes you may wish to have a chat group with friends you play with. This is similar in functionality to a Discord group chat, but has the convenience of being in-game.
 Chat groups can be created by using **/chatgroup create [name]**. The players you wish to invite to the chat group may then be invited using **/chatgroup invite [name] [player]**, which they may accept or ignore.
 Once the players you wish to have in the chatgroup are present, you can message the chatgroup by using **/chatgroup message [name] [message]**, and the message will be sent to all members of the chat group.
 You may view the members of a chat group with **/chatgroup members** to see who receives messages from that chat group. This also shows invitations that have been sent.
