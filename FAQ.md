@@ -9,6 +9,15 @@
 This is often caused by one or more plugins failing to load. Check your logs for "UnknownDependencyException: (plugin)" and install the required plugin(s).
 You can also reference [[Module Dependencies]] to see which modules are required for your desired setup.
 
+***
+
+**Q:**
+
+> I can't log in, it's telling me "There is no Minecraft profile service available". How do I solve this?
+
+**A:**
+
+You need a players implementation. Install rpk-players-bukkit. It's worth reading through [[Module dependencies]] to ensure you have all of the required modules.
 
 ***
 
