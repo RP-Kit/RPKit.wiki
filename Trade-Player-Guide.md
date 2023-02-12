@@ -10,16 +10,16 @@ Trader signs should follow the following format:
 
 ```
 [trader]
-[amount] [material]
-[buy price] | [sell price]
-[currency]
+amount material
+buy price | sell price
+currency
 ```
 
 Where:
-[amount] is the amount of the material that is bought and sold
-[buy price] is the price at which the material is bought FROM the shop
-[sell price] is the price at which the material is sold TO the shop
-[currency] is the currency in which transactions occur
+* amount is the amount of the material that is bought and sold
+* buy price is the price at which the material is bought FROM the shop
+* sell price is the price at which the material is sold TO the shop
+* currency is the currency in which transactions occur
 
 # Using a trader sign
 
