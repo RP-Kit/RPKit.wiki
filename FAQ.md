@@ -70,3 +70,17 @@ RPKit uses its own library, rpk-permissions-lib, for this kind of operation. In 
 So while for most servers I'd recommend using rpk-permissions-lib + rpk-permissions, if you have an existing setup you're happy with that uses LuckPerms, you can use rpk-permissions-lib + luckperms-rpkit-bridge + LuckPerms.
 
 rpk-permissions additionally supports character-dependent permissions, which aren't a feature of LuckPerms since LuckPerms isn't aware of the character system (and doesn't need to be). This means you can assign permissions groups to a character, for instance if a player gains access to certain commands for managing tax as a monarch, or gains access to commands for vampirism from another plugin when they are a vampire.
+
+***
+
+**Q:**
+
+> I installed the JARs but the config isn't being generated / commands aren't working / plugin isn't working. What am I doing wrong?
+
+**A:**
+
+Check your /plugins - if the plugin is showing up in red, it has failed to enable for some reason.
+Check your startup log for errors. More often than not, you will have missed a dependency - refer to [[Module dependencies]].
+If not, take a look at the error, see what it is describing, and see if you can correct the issue.
+
+If the plugin is not showing up in /plugins or the startup log at all (i.e. doing a search for the plugin's name does not give you any results), then the file isn't being picked up by the server. Either it doesn't have the .jar extension, or it is not in the correct folder.
