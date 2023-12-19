@@ -1,6 +1,6 @@
 &raquo; [[Home]] &raquo; [[Locks]] &raquo; Player Guide
 
-# Crafting a lock
+# Crafting a lockk
 The lock recipe is an **Iron Ingot** placed above an **Iron Block**.
 This will give you a lock item.
 
