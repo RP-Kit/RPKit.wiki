@@ -22,7 +22,3 @@ Deleting characters is useful if you wish to clear your list of characters that 
 
 You can view your own character with **/character card**. This will show and allow you to modify your character.
 To view other players' character cards, you can use **/character card [player]**, or interact with the player you wish to view the character of. Some servers may also require that you sneak.
-
-# Creating races
-
-You can add/remove races with **/race add** and **/race remove**. In order to view existing races, you can use **/race list**.
