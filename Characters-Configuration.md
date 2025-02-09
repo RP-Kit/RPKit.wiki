@@ -36,7 +36,7 @@
   * set-player-display-name: If set to true, changing character name also changes the display name of the player. Useful if you are using a chat plugin without built-in support for RPKit characters.
   * new-character-cooldown: How many milliseconds to wait between the creation of new characters. Can be bypassed with the permission `rpkit.characters.command.character.new.nocooldown`.
 * species: Species configuration settings. Each configuration section represents a species, and you may add or remove as many as you wish.
-  * Race name: The configuration section name is taken as the race name.
+  * Species name: The configuration section name is taken as the species name.
     * min-age: The minimum age a race can set.
     * max-age: The maximum age a race can set.
 * books: Configuration settings to modify book signing
